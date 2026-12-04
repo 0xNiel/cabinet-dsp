@@ -4,3 +4,6 @@ Cargo.lock
 /.cargo
 examples/input/target
 examples/input/Cargo.lock
+
+# Local-only scratch: anything starting with __ is never committed
+__*
