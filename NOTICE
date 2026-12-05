@@ -1,0 +1,17 @@
+cabinet-dsp
+Copyright (c) 2026 0xNiel and cabinet-dsp contributors (modifications)
+
+This software is derived from fundsp 0.23.0 by Sami Perttu
+(https://github.com/SamiPerttu/fundsp), starting from commit
+559584043aa3369e92d5aad12a5e3b003cfacfd5, and has been modified since.
+The original work is copyright its author and contributors and is
+licensed under the MIT license or the Apache License, Version 2.0, at
+your option. Both license texts are included unchanged as LICENSE-MIT
+and LICENSE-APACHE, and cabinet-dsp is distributed under the same terms.
+
+"FunDSP Composable Graph Notation" was developed by Sami Perttu.
+
+cabinet-dsp is a separate project. It is not fundsp and is not
+affiliated with or endorsed by the fundsp author. The changes made
+since the starting commit are recorded in the git history of
+https://github.com/0xNiel/cabinet-dsp.
