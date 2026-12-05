@@ -52,3 +52,7 @@ harness = false
 [package.metadata.docs.rs]
 all-features = true
 rustc-args = ["--cfg", "docsrs"]
+
+[[bench]]
+name = "nodes"
+harness = false
