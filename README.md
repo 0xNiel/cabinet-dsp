@@ -1,24 +1,32 @@
-# FunDSP
-
-[![Actions Status](https://github.com/SamiPerttu/fundsp/workflows/CI/badge.svg)](https://github.com/SamiPerttu/fundsp/actions)
-[![crates.io](https://img.shields.io/crates/v/fundsp.svg)](https://crates.io/crates/fundsp)
-[![License](https://img.shields.io/crates/l/fundsp.svg)](https://github.com/SamiPerttu/fundsp/README.md)
+# cabinet-dsp
 
 ## Audio Processing and Synthesis Library for [Rust](https://www.rust-lang.org/)
 
-[FunDSP](https://github.com/SamiPerttu/fundsp)
-is an audio DSP ([digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing))
+cabinet-dsp is an audio DSP ([digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing))
 library for audio processing and synthesis.
 
-FunDSP features a powerful inline graph notation for describing audio processing networks.
+### Origin
+
+cabinet-dsp is derived from [fundsp](https://github.com/SamiPerttu/fundsp) 0.23.0
+by Sami Perttu and has been modified since. It is a separate project: it is not fundsp,
+and it is not affiliated with or endorsed by the fundsp author. The graph notation,
+the signal flow system and most of the components described below are fundsp's design.
+See [NOTICE](NOTICE) for the exact starting point.
+
+Projects written for fundsp will not work with cabinet-dsp unchanged; at minimum the
+crate path differs (`cabinet_dsp::` in place of `cabinet_dsp::`).
+
+### Overview
+
+cabinet-dsp features a powerful inline graph notation for describing audio processing networks.
 The notation taps into composable, zero-cost abstractions that
 express the structure of audio networks as [Rust](https://www.rust-lang.org/) types.
 
-Another innovative feature of FunDSP is its signal flow system, which can
+Its signal flow system can
 determine analytic [frequency responses](https://en.wikipedia.org/wiki/Frequency_response)
 for any [linear network](https://en.wikipedia.org/wiki/Linear_filter).
 
-FunDSP comes with a combinator environment containing
+It comes with a combinator environment containing
 a suite of audio components, math and utility functions and
 procedural generation tools.
 
@@ -30,37 +38,13 @@ procedural generation tools.
 - Sound hacking and audio golfing
 - Prototyping of DSP algorithms
 
-### Rust Audio Discord
-
-To discuss FunDSP and other topics, come hang out with us at the
-[Rust Audio Discord](https://discord.gg/3hfDXS6hhQ).
-
-### Related Projects
-
-[bevy_fundsp](https://github.com/harudagondi/bevy_fundsp) integrates FunDSP into
-the [Bevy](https://bevyengine.org/) game engine.
-
-[bevy_procedural_audio](https://github.com/bsgbryan/bevy_procedural_audio) is a fork
-of `bevy_fundsp` that is more up to date.
-
-[bgawk](https://github.com/tomara-x/bgawk) is a sandbox for playing with physics
-and sound.
-
-[lapis](https://github.com/tomara-x/lapis) is an interpreter for FunDSP expressions.
-
-[midi_fundsp](https://github.com/gjf2a/midi_fundsp) enables the easy creation
-of live synthesizer software using FunDSP for synthesis.
-
-[quartz](https://github.com/tomara-x/quartz)
-is a visual programming and DSP playground with releases for Linux, Mac and Windows.
-
 ## Installation
 
-Add `fundsp` to your `Cargo.toml` as a dependency.
+cabinet-dsp is not published on crates.io. Add it to your `Cargo.toml` as a git dependency.
 
-```rust
+```toml
 [dependencies]
-fundsp = "0.23.0"
+cabinet-dsp = { git = "https://github.com/0xNiel/cabinet-dsp", branch = "my-main" }
 ```
 
 The `files` feature is enabled by default. It adds support for
@@ -73,21 +57,23 @@ It adds support for efficient FFT convolutions via the
 
 ### no_std Support
 
-FunDSP supports `no_std` environments. To enable `no_std`, disable
+cabinet-dsp supports `no_std` environments. To enable `no_std`, disable
 the feature `std`, which is enabled by default. The `alloc` crate
 is still needed for components that allocate memory.
 
 Audio file reading and writing is not available in `no_std`.
 The convolution engine is also missing in action, as it depends on `rustfft`.
 
-```rust
+```toml
 [dependencies]
-fundsp = { version = "0.23.0", default-features = false }
+cabinet-dsp = { git = "https://github.com/0xNiel/cabinet-dsp", branch = "my-main", default-features = false }
 ```
+
+Note: the `no_std` build does not compile at present (inherited from the starting point). A fix is planned.
 
 ## Graph Notation
 
-*FunDSP Composable Graph Notation* expresses audio networks
+*FunDSP Composable Graph Notation*, developed by Sami Perttu for fundsp, expresses audio networks
 in algebraic form, using graph operators. It
 was developed together with the functional
 environment to minimize the number
@@ -110,13 +96,13 @@ development time.
 
 ### Audio DSP Becomes a First-Class Citizen
 
-With no macros needed, the FunDSP graph notation
+With no macros needed, the cabinet-dsp graph notation
 integrates audio DSP tightly into the [Rust programming language](https://www.rust-lang.org/)
 as a first-class citizen. Native Rust operator precedences
 work in harmony with the notation, minimizing 
 the number of parentheses needed.
 
-FunDSP graph expressions offer even more economy in being generic
+cabinet-dsp graph expressions offer even more economy in being generic
 over channel arities, which are encoded at the type level.
 A mono network can be expressed
 as a stereo network simply by replacing its mono generators and
@@ -167,7 +153,7 @@ In this case, the input and output arities must be provided as type-level consta
 `U0`, `U1`, ..., for example:
 
 ```rust
-use fundsp::prelude32::*;
+use cabinet_dsp::prelude32::*;
 // The number of inputs is zero and the number of outputs is one.
 let type_erased: An<Unit<U0, U1>> = unit::<U0, U1>(Box::new(white() >> lowpass_hz(5000.0, 1.0) >> highpass_hz(1000.0, 1.0)));
 ```
@@ -224,7 +210,7 @@ Using this buffer type it is possible to do block processing without allocating 
 The number of channels can be decided at runtime.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 // Create a stereo buffer on the stack.
 let mut buffer = BufferArray::<U2>::new();
 // Declare stereo noise.
@@ -264,19 +250,19 @@ via `A.set_sample_rate(sample_rate)`.
 
 ## Audio Processing Environment
 
-FunDSP preludes define convenient combinator environments for audio processing.
+cabinet-dsp preludes define convenient combinator environments for audio processing.
 
 There are three name-level compatible versions of the prelude.
 
-The default environment (`fundsp::prelude`) offers a generic interface.
+The default environment (`cabinet_dsp::prelude`) offers a generic interface.
 
-The 64-bit prelude environment (`fundsp::prelude64`) for audio hacking
+The 64-bit prelude environment (`cabinet_dsp::prelude64`) for audio hacking
 uses 64-bit internal state for components to maximize audio quality.
 
-The 32-bit prelude environment (`fundsp::prelude32`) uses 32-bit internal
+The 32-bit prelude environment (`cabinet_dsp::prelude32`) uses 32-bit internal
 state for components. It aims to offer maximum processing speed.
 
-An application interfacing `fundsp` can mix and match preludes as needed.
+An application interfacing `cabinet_dsp` can mix and match preludes as needed.
 The aims of the environments are:
 
 - Minimize the number of characters needed to type to express an idiom.
@@ -333,7 +319,7 @@ inner buffers needed for block processing.
 
 ### Operators Diagram
 
-![](operators.png "FunDSP Graph Operators")
+![](operators.png "Graph Operators")
 
 Each cyan dot in the diagram above can contain an arbitrary number of channels, including zero.
 
@@ -482,7 +468,7 @@ This prevents cycles and imposes an overall tree shape on the resulting computat
 Implicit cycle prevention means that the built structures are always computationally efficient
 in the dataflow sense. All reuse of computed data takes place locally, inside combinators and components.
 
-There are two main ways to structure the reuse of signals in FunDSP graph notation:
+There are two main ways to structure the reuse of signals in cabinet-dsp graph notation:
 branching and busing. Both are exposed as fundamental operators,
 guiding toward efficient structuring of computation.
 Dataflow concerns are thus explicated in the graph notation itself.
@@ -499,7 +485,7 @@ Arity of the net is specified as constructor arguments.
 For example, to build `dc(220.0) >> sine()` dynamically using `Net`:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 // Instantiate network with 0 inputs and 1 output.
 let mut net = Net::new(0, 1);
 // Add nodes, obtaining their IDs.
@@ -526,7 +512,7 @@ which converts any unit into a network. Moreover, we can control when
 to cross from the static realm into the dynamic by the placement of `Net::wrap`.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 // Wrap saw wave in a network.
 let mut net = Net::wrap(Box::new(saw()));
 // Now we can add filters conditionally.
@@ -541,7 +527,7 @@ and a backend. The frontend handles changes to the network,
 while the real-time safe backend renders audio.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let mut net = Net::new(0, 1);
 let noise_id = net.chain(Box::new(pink()));
 // Create the backend.
@@ -575,7 +561,7 @@ It can start and stop rendering nodes with sample accuracy.
 The sequencer has a user specified number of inputs and outputs.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 // Create stereo sequencer.
 // The third argument should be set to `ReplayMode::All` if we want to replay events after `reset`.
 let mut sequencer = Sequencer::new(0, 2, ReplayMode::None);
@@ -625,7 +611,7 @@ Some signals found flowing in audio networks.
 
 ## Deterministic Pseudorandom Phase
 
-FunDSP uses a deterministic pseudorandom phase system for audio generators.
+cabinet-dsp uses a deterministic pseudorandom phase system for audio generators.
 Generator phases are seeded from network structure and node location.
 
 Thus, two identical networks sound identical separately but different when combined.
@@ -672,12 +658,12 @@ The PolyBLEP oscillator is a fast approximation with fair quality.
 
 ## Working With Waves
 
-FunDSP includes a multichannel wave abstraction called `Wave`.
+cabinet-dsp includes a multichannel wave abstraction called `Wave`.
 Each channel of the wave is stored in its own vector (`Vec<f32>`) and can be taken ownership of.
 For example, to render 10 seconds of pink noise:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let wave1 = Wave::render(44100.0, 10.0, &mut (pink()));
 ```
 
@@ -717,7 +703,7 @@ crate for FIR based sinc resampling. It accepts these source and target rates:
 
 ## Signal Flow Analysis
 
-FunDSP features a comprehensive signal flow system that analyzes
+cabinet-dsp features a comprehensive signal flow system that analyzes
 causal latencies and frequency responses in audio networks.
 
 The system can calculate the [frequency response](https://en.wikipedia.org/wiki/Frequency_response)
@@ -742,7 +728,7 @@ has zero gain at the [Nyquist](https://en.wikipedia.org/wiki/Nyquist_frequency) 
 while a 3-point averaging filter does not:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 assert!((pass() & tick()).response(0, 22050.0).unwrap().norm() < 1.0e-9);
 assert!((pass() & tick() & tick() >> tick()).response(0, 22050.0).unwrap().norm() > 0.1);
 ```
@@ -750,7 +736,7 @@ assert!((pass() & tick() & tick() >> tick()).response(0, 22050.0).unwrap().norm(
 However, with appropriate scaling a 3-point FIR can vanish, too:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 assert!((0.5 * pass() & tick() & 0.5 * tick() >> tick()).response(0, 22050.0).unwrap().norm() < 1.0e-9);
 ```
 
@@ -836,7 +822,7 @@ For example, to implement a highly selective
 bandpass filter:
 
 ```rust
-use fundsp::prelude32::*;
+use cabinet_dsp::prelude32::*;
 
 // The window length, which must be a power of two and at least four,
 // determines the frequency resolution. Latency is equal to the window length.
@@ -873,7 +859,7 @@ We may use shared atomic variables to communicate data from and to external cont
 A shared variable is declared with an initial value:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let amp = shared(1.0);
 ```
 
@@ -908,7 +894,7 @@ A node can respond to one or more types of settings, which are
 applied using the `set` method.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let mut node = afollow(0.1, 1.0);
 node.set(Setting::attack_release(0.2, 2.0));
 ```
@@ -938,7 +924,7 @@ different sides can be picked with the `left` or `right` method.
 For example, constants are exposed as scalar settings:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let (sender, node) = listen(dc(0.5) >> resample(pink()));
 sender.try_send(Setting::value(0.6).left()).expect("Cannot send setting.");
 ```
@@ -949,7 +935,7 @@ is to use the forms that specify all parameters
 as constant, for example, `lowpass_hz`.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let (sender, node) = listen(lowpass_hz(1000.0, 1.0));
 ```
 
@@ -1017,7 +1003,7 @@ Here we space the bands at 1 kHz increments starting from 1 kHz, set Q values to
 and set gains of all bands to 0 dB initially:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let mut equalizer = pipei::<U12, _, _>(|i| bell_hz(1000.0 + 1000.0 * i as f32, 1.0, db_amp(0.0)));
 ```
 
@@ -1078,8 +1064,8 @@ to examine frequency responses interactively:
 ```rust
 C:\rust>evcxr
 Welcome to evcxr. For help, type :help
->> :dep fundsp
->> use fundsp::prelude64::*;
+>> :dep cabinet-dsp = { git = "https://github.com/0xNiel/cabinet-dsp", branch = "my-main" }
+>> use cabinet_dsp::prelude64::*;
 >> print!("{}", bell_hz(1000.0, 1.0, db_amp(50.0)).display())
  60 dB ------------------------------------------------  60 dB
  
@@ -1353,7 +1339,7 @@ The nodes are allocated inline, and each node is assigned its own pseudorandom p
 For example, to create 20 noise bands in 1 kHz...2 kHz:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let partials = busi::<U20, _, _>(|i| noise() >> resonator_hz(xerp(1_000.0, 2_000.0, rnd1(i) as f32), 20.0));
 ```
 
@@ -1365,7 +1351,7 @@ If there is only one node, then it receives the value 0.5.
 For example, to distribute 20 noise bands evenly in 1 kHz...2 kHz:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 let partials = busf::<U20, _, _>(|f| noise() >> resonator_hz(xerp(1_000.0, 2_000.0, f), 20.0));
 ```
 
@@ -1532,7 +1518,7 @@ Its purpose is the suppression of aliasing in the high end and infrasound tones
 and aliasing in the low end. The low end includes negative frequencies also.
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 fn inaudible_amp(frequency: f64) -> f64 {
     xerp(db_amp(0.0), db_amp(-100.0), smooth5(clamp01(delerp(20_000.0, 22_050.0, frequency))))
     * xerp(db_amp(0.0), db_amp(-100.0), smooth5(clamp01(delerp(15.0, 10.0, frequency))))
@@ -1708,7 +1694,7 @@ An attached utility, `examples/type.rs`, can unscramble such opaque types.
 This invocation prints the above type:
 
 ```sh
-cargo run --example type -- "fundsp::combinator::An<Bus<Noise, Pipe<Constant<typenum::uint::UInt<typenum::uint::UTerm,typenum::bit::B1>>, Sine>>>"
+cargo run --example type -- "cabinet_dsp::combinator::An<Bus<Noise, Pipe<Constant<typenum::uint::UInt<typenum::uint::UTerm,typenum::bit::B1>>, Sine>>>"
 ```
 
 It is also possible to declare the return type as an `impl AudioNode`.
@@ -1719,7 +1705,7 @@ Declaring the full arity in the signature does enable use of the node
 in further combinations. For example:
 
 ```rust
-use fundsp::prelude64::*;
+use cabinet_dsp::prelude64::*;
 fn split_quad() -> An<impl AudioNode<Inputs = U1, Outputs = U4>> {
     pass() ^ pass() ^ pass() ^ pass()
 }
@@ -1733,5 +1719,5 @@ Licensed under either of <a href="LICENSE-APACHE">Apache License, Version 2.0</a
 or <a href="LICENSE-MIT">MIT license</a> at your option.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
-for inclusion in FunDSP by you, as defined in the Apache-2.0 license,
+for inclusion in cabinet-dsp by you, as defined in the Apache-2.0 license,
 shall be dual licensed as above, without any additional terms or conditions.

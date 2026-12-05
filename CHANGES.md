@@ -1,6 +1,15 @@
 ## Changes
 
-### Version 0.24 (Next Version)
+### cabinet-dsp 0.1.0 (in progress)
+
+- Renamed from fundsp to cabinet-dsp (library path `cabinet_dsp`). No behaviour change.
+- Added a baseline test and measurement harness: golden renders for every node, quality probes, a per-node survey and benchmarks.
+
+## fundsp history
+
+Everything below is the change log of fundsp, from which cabinet-dsp is derived, kept for reference.
+
+### Version 0.24 (unreleased upstream when cabinet-dsp branched)
 
 - `Sequencer` now supports looping. Some fixes were also made.
 - New `AudioNode` tree introspection system in the module `graph`.
