@@ -1,4 +1,4 @@
-//! FunDSP Sound Library. WIP.
+//! cabinet-dsp Sound Library. WIP.
 
 use super::prelude64::*;
 use funutd::*;

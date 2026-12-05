@@ -1,13 +1,13 @@
 [package]
-name = "fundsp"
+name = "cabinet-dsp"
 description = "Audio processing and synthesis library."
 keywords = ["dsp", "audio", "synthesizer", "sound", "no_std"]
 categories = ["multimedia::audio", "no-std"]
 license = "MIT OR Apache-2.0"
-version = "0.23.0"
-authors = ["SamiPerttu <Sami.Perttu@gmail.com>"]
-homepage = "https://github.com/SamiPerttu/fundsp"
-repository = "https://github.com/SamiPerttu/fundsp"
+version = "0.1.0"
+authors = ["0xNiel", "SamiPerttu <Sami.Perttu@gmail.com>"]
+homepage = "https://github.com/0xNiel/cabinet-dsp"
+repository = "https://github.com/0xNiel/cabinet-dsp"
 readme = "README.md"
 edition = "2024"
 

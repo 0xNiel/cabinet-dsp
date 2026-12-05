@@ -11,8 +11,8 @@
     clippy::manual_range_contains
 )]
 
-use fundsp::audiounit::*;
-use fundsp::prelude64::*;
+use cabinet_dsp::audiounit::*;
+use cabinet_dsp::prelude64::*;
 use funutd::*;
 
 /// Check that the stereo generator given is rendered identically

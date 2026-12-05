@@ -1,5 +1,8 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
-//! FunDSP is an audio processing and synthesis library.
+//! cabinet-dsp is an audio processing and synthesis library.
+//!
+//! It is derived from [fundsp](https://github.com/SamiPerttu/fundsp) 0.23.0 by Sami Perttu.
+//! See the `NOTICE` file for details.
 //!
 //! See `README.md` in crate root folder for an overview.
 //! For a list of changes, see `CHANGES.md` in the same folder.

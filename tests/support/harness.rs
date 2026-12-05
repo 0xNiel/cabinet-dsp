@@ -2,9 +2,9 @@
 
 #![allow(dead_code)]
 
-use fundsp::audiounit::AudioUnit;
-use fundsp::buffer::BufferVec;
-use fundsp::MAX_BUFFER_SIZE;
+use cabinet_dsp::audiounit::AudioUnit;
+use cabinet_dsp::buffer::BufferVec;
+use cabinet_dsp::MAX_BUFFER_SIZE;
 
 /// Deterministic xorshift generator, so test signals never depend on a library.
 pub struct XorShift(pub u64);

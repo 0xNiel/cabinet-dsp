@@ -1,7 +1,7 @@
 //! Attack-Decay-Sustain-Release Envelope
 //!
 //! This envelope is built upon the
-//! [`envelope2()`](https://docs.rs/fundsp/0.9.0/fundsp/prelude/fn.envelope2.html) function to
+//! [`envelope2()`](crate::prelude::envelope2) function to
 //! control volume over time.
 //!
 //! When a sound begins, its volume increases from zero to one in a time interval called the
@@ -10,7 +10,7 @@
 //! is finished, after which it decreases from the
 //! "Sustain" level to 0.0 in a time interval called the "Release".
 //!
-//! The example [`live_adsr.rs`](https://github.com/SamiPerttu/fundsp/blob/master/examples/live_adsr.rs)
+//! The example [`live_adsr.rs`](https://github.com/0xNiel/cabinet-dsp/blob/my-main/examples/live_adsr.rs)
 //! is a fully functional demonstration of `adsr_live()`. It will listen to messages from the first
 //! connected MIDI input device it finds, and play the corresponding pitches with the volume moderated by
 //! an `adsr_live()` envelope.

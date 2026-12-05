@@ -7,8 +7,8 @@
 #[path = "support/harness.rs"]
 mod harness;
 
-use fundsp::audiounit::AudioUnit;
-use fundsp::prelude32::*;
+use cabinet_dsp::audiounit::AudioUnit;
+use cabinet_dsp::prelude32::*;
 use harness::*;
 use std::fmt::Write as _;
 use std::time::Instant;

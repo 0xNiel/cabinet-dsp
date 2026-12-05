@@ -7,7 +7,7 @@ mod harness;
 mod registry;
 
 use criterion::{Criterion, criterion_group, criterion_main};
-use fundsp::buffer::BufferVec;
+use cabinet_dsp::buffer::BufferVec;
 use std::time::Duration;
 
 const SR: f64 = 44_100.0;

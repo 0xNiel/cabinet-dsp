@@ -214,7 +214,7 @@ fn survey_every_node() {
 /// is not possible here, so they are subtracted by construction: `BufferVec::new` is called
 /// outside the counted closure).
 fn render_block_no_collect(
-    unit: &mut dyn fundsp::audiounit::AudioUnit,
+    unit: &mut dyn cabinet_dsp::audiounit::AudioUnit,
     input: &[Vec<f32>],
     samples: usize,
     block: usize,
@@ -228,8 +228,8 @@ fn render_block_no_collect(
         if needs_new {
             let was = COUNTING.with(|c| c.replace(false));
             *slot = Some((
-                fundsp::buffer::BufferVec::new(input.len()),
-                fundsp::buffer::BufferVec::new(unit.outputs()),
+                cabinet_dsp::buffer::BufferVec::new(input.len()),
+                cabinet_dsp::buffer::BufferVec::new(unit.outputs()),
             ));
             COUNTING.with(|c| c.set(was));
         }
@@ -249,6 +249,6 @@ fn render_block_no_collect(
 }
 
 thread_local! {
-    static BUFFERS: std::cell::RefCell<Option<(fundsp::buffer::BufferVec, fundsp::buffer::BufferVec)>> =
+    static BUFFERS: std::cell::RefCell<Option<(cabinet_dsp::buffer::BufferVec, cabinet_dsp::buffer::BufferVec)>> =
         const { std::cell::RefCell::new(None) };
 }

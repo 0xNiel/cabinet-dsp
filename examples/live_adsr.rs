@@ -22,8 +22,8 @@
 use anyhow::bail;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{BufferSize, Device, FromSample, SampleFormat, SizedSample, StreamConfig};
-use fundsp::prelude::AudioUnit;
-use fundsp::prelude64::{Shared, adsr_live, midi_hz, shared, triangle, var};
+use cabinet_dsp::prelude::AudioUnit;
+use cabinet_dsp::prelude64::{Shared, adsr_live, midi_hz, shared, triangle, var};
 use midi_msg::{ChannelVoiceMsg, MidiMsg};
 use midir::{Ignore, MidiInput, MidiInputPort};
 use read_input::prelude::*;

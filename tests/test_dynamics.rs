@@ -3,8 +3,8 @@
 #![allow(clippy::manual_range_contains)]
 #![allow(dead_code)]
 
-use fundsp::dynamics::*;
-use fundsp::prelude64::*;
+use cabinet_dsp::dynamics::*;
+use cabinet_dsp::prelude64::*;
 use funutd::*;
 
 #[test]

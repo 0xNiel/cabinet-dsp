@@ -11,8 +11,8 @@
     clippy::manual_range_contains
 )]
 
-use fundsp::fft::*;
-use fundsp::prelude32::*;
+use cabinet_dsp::fft::*;
+use cabinet_dsp::prelude32::*;
 use num_complex::Complex32;
 
 fn is_equal_response(x: Complex32, y: Complex32) -> bool {

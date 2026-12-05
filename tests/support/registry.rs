@@ -7,11 +7,11 @@
 
 #![allow(dead_code, clippy::precedence, clippy::type_complexity)]
 
-use fundsp::audiounit::*;
-use fundsp::granular::Granular;
-use fundsp::prelude32::*;
-use fundsp::sequencer::{Fade, ReplayMode, Sequencer};
-use fundsp::slot::Slot;
+use cabinet_dsp::audiounit::*;
+use cabinet_dsp::granular::Granular;
+use cabinet_dsp::prelude32::*;
+use cabinet_dsp::sequencer::{Fade, ReplayMode, Sequencer};
+use cabinet_dsp::slot::Slot;
 
 /// One registry entry.
 pub struct Entry {
@@ -501,13 +501,13 @@ pub fn registry() -> Vec<Entry> {
             "filter",
             "biquad_bank/coefs",
             ["biquad_bank"],
-            An(fundsp::biquad_bank::BiquadBank::with_coefs(
-                fundsp::biquad::BiquadCoefs::arbitrary(
-                    fundsp::wide::f32x8::splat(-1.6),
-                    fundsp::wide::f32x8::splat(0.8),
-                    fundsp::wide::f32x8::splat(0.05),
-                    fundsp::wide::f32x8::splat(0.1),
-                    fundsp::wide::f32x8::splat(0.05)
+            An(cabinet_dsp::biquad_bank::BiquadBank::with_coefs(
+                cabinet_dsp::biquad::BiquadCoefs::arbitrary(
+                    cabinet_dsp::wide::f32x8::splat(-1.6),
+                    cabinet_dsp::wide::f32x8::splat(0.8),
+                    cabinet_dsp::wide::f32x8::splat(0.05),
+                    cabinet_dsp::wide::f32x8::splat(0.1),
+                    cabinet_dsp::wide::f32x8::splat(0.05)
                 )
             ))
         ),
@@ -946,17 +946,17 @@ pub fn registry() -> Vec<Entry> {
             "sound",
             "sound/bassdrum",
             [],
-            fundsp::sound::bassdrum(0.2, 180.0, 60.0)
+            cabinet_dsp::sound::bassdrum(0.2, 180.0, 60.0)
         ),
-        e!("sound", "sound/snaredrum", [], fundsp::sound::snaredrum(1, 0.3)),
-        e!("sound", "sound/cymbal", [], fundsp::sound::cymbal(1)),
+        e!("sound", "sound/snaredrum", [], cabinet_dsp::sound::snaredrum(1, 0.3)),
+        e!("sound", "sound/cymbal", [], cabinet_dsp::sound::cymbal(1)),
         e!(
             "sound",
             "sound/risset_glissando",
             [],
-            fundsp::sound::risset_glissando(true)
+            cabinet_dsp::sound::risset_glissando(true)
         ),
-        e!("sound", "sound/pebbles", [], fundsp::sound::pebbles(10.0, 1)),
+        e!("sound", "sound/pebbles", [], cabinet_dsp::sound::pebbles(10.0, 1)),
         // ---- dynamic graphs
         e!("dynamic", "net", [], make_net()),
         e!(
